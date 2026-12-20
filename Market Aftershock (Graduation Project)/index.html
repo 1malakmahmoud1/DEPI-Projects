@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061122">
+<title>Market Aftershock — Global Market Intelligence</title>
+<style>
+:root{color-scheme:dark;--navy:#060f20;--gold:#e9b765;--muted:#8aa1ba;--line:rgba(145,179,216,.16)}*{box-sizing:border-box}html,body{margin:0;background:#020611;color:#f4f6fc;font-family:Inter,Arial,sans-serif}button{font:inherit}body{min-height:100vh}header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5%;border-bottom:1px solid var(--line);position:relative;z-index:5;background:#030917e8;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:750;letter-spacing:.08em}.brand svg{width:35px;height:35px}.brand b{color:var(--gold)}.status{display:flex;gap:9px;align-items:center;color:#9dabc1;font-size:13px}.status i{height:7px;width:7px;background:#dfb66c;border-radius:50%;box-shadow:0 0 11px #e8ac45}.hero{min-height:calc(100svh - 76px);position:relative;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(ellipse at 55% 43%,#091328 0%,#050d1e 36%,#030815 70%,#020611 100%)}#scene{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.overlay{position:relative;pointer-events:none;z-index:2;flex:1;display:flex;align-items:center;padding:35px 5% 110px;min-height:660px}.intro{width:min(30%,380px);text-shadow:0 2px 15px #02071450}.eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.24em;margin:0 0 22px;display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}h1{margin:0;font-size:clamp(42px,4vw,67px);line-height:.99;letter-spacing:-.055em;font-weight:750}h1 span{display:block;text-shadow:none;background:linear-gradient(112deg,#fff0c9 8%,#e4ad50 60%,#b67731);background-clip:text;color:transparent}.intro p{font-size:16px;color:#b7c7d9;line-height:1.75;margin:25px 0 30px;max-width:300px}.legend{display:flex;gap:12px;flex-direction:column;color:#9badc5;font-size:12px}.legend div{display:flex;align-items:center;gap:10px}.legend .gold{width:22px;height:2px;background:#f4c066;box-shadow:0 0 8px #ffc76a}.legend .blue{width:22px;height:2px;background:#76b4ed;box-shadow:0 0 8px #3b98ff}.markets{margin-left:auto;width:min(18%,205px);display:grid;gap:15px}.panel-title{font-size:12px;letter-spacing:1.8px;color:#a1afc2;text-transform:uppercase;margin:0 0 4px}.market{padding:14px 13px 9px;border:1px solid rgba(148,194,238,.18);background:linear-gradient(120deg,#0a1424d9,#050c19e6);border-radius:9px;backdrop-filter:blur(8px)}.market .top{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13px;font-weight:650}.market small{font-size:11px;color:#9aabc2;display:block;margin-top:4px}.market canvas{display:block;width:100%;height:40px;margin-top:6px}.market .sym{color:#88a5be;font-size:10px;font-weight:400}.foot{position:absolute;z-index:3;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 5%;gap:20px;background:linear-gradient(transparent,#020611f0 40%);border-top:1px solid #80b6ed1a}.note{font-size:12px;color:#8294ad;letter-spacing:.025em}.controls{display:flex;gap:8px;align-items:center}.control{cursor:pointer;border:1px solid #6d95c346;background:#0b1b2dc9;color:#bed0e4;border-radius:7px;padding:9px 13px;display:flex;align-items:center;gap:7px;font-size:13px;transition:.2s}.control:hover,.control:focus-visible{border-color:#e4b25f;color:#fff;outline:none}.control[aria-pressed=true]{color:#e8c58b;border-color:#a87c425c}.control svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}.caption-center{position:absolute;z-index:2;pointer-events:none;left:54%;bottom:85px;transform:translateX(-50%);text-align:center;letter-spacing:.18em;color:#97b1cd;font-size:10px;white-space:nowrap}.caption-center span{color:#d3a65c}.cross{position:absolute;top:24px;right:5%;color:#7190af;font-size:11px;letter-spacing:.18em;pointer-events:none;z-index:2}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(max-width:1000px){.intro{width:30%}h1{font-size:clamp(37px,5.4vw,56px)}.markets{width:18%}.market{padding:10px}.overlay{min-height:650px}.market .sym{display:none}}
+@media(max-width:720px){header{padding:0 20px;height:64px}.brand{font-size:13px;letter-spacing:.04em}.brand svg{width:28px;height:28px}.status{font-size:11px}.hero{min-height:920px}.overlay{min-height:920px;display:flex;flex-direction:column;align-items:flex-start;padding:49px 22px 108px;justify-content:space-between}.intro{width:100%;max-width:390px}h1{font-size:53px}h1 span{display:inline}.intro p{margin:15px 0 15px;max-width:330px;font-size:14px}.eyebrow{margin:0 0 15px;font-size:10px}.legend{flex-direction:row;gap:15px;font-size:10px}.legend .gold,.legend .blue{width:14px}.markets{margin:0;width:100%;grid-template-columns:repeat(2,1fr);gap:8px}.panel-title{grid-column:1/-1;font-size:11px}.market canvas{height:27px}.market small{display:none}.cross{display:none}.caption-center{left:50%;bottom:270px;font-size:9px}.foot{padding:14px 20px;flex-direction:column;gap:12px;align-items:flex-start}.note{font-size:11px}.control{font-size:11px;padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="market.css">
+<link rel="stylesheet" href="risk.css">
+<link rel="stylesheet" href="events.css">
+<link rel="stylesheet" href="outlook.css?v=4">
+<link rel="stylesheet" href="institutional.css">
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive rotating globe with illustrative golden geopolitical shock paths and market trends">Rotating Earth showing illustrative connections.</canvas>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#d8a450" stroke-width="1.2"/><path d="M4 24h9l5-12 6 16 5-9h8" fill="none" stroke="#efbd70" stroke-width="2" stroke-linejoin="round"/><path d="M20 3v34M3 20h34" stroke="#9c763b" opacity=".3"/></svg><span>MARKET <b>AFTERSHOCK</b></span></div>
+<nav class="site-nav" aria-label="Main navigation"><a href="#hero">Home</a><a href="#event-impact">Market Impact</a><a href="#market-overview">Asset Explorer</a><a href="#ai-outlook">AI Outlook</a><a href="#investor-insights">Investor Insights</a><a href="#data-status">Data Status</a></nav><div class="status"><i></i> Published snapshot · 20 Dec 2026</div>
+</header>
+<main class="hero" id="hero">
+
+<div class="cross">GLOBAL INTELLIGENCE</div>
+<section class="overlay">
+<div class="intro"><div class="eyebrow">Geopolitical market intelligence</div><h1>Global events.<span>Market impact.</span></h1><p>Explore how geopolitical disruption ripples across global financial markets.</p><a class="explore" href="#event-impact">Explore market impact</a><div class="legend"><div><i class="gold"></i> Geopolitical shock paths</div><div><i class="blue"></i> Market movement</div></div></div>
+<aside class="markets" aria-label="Historical asset trends"><div class="panel-title">Market watch · historical</div>
+<div class="market hero-gpr"><div class="top"><span>Geopolitical Risk</span><span class="sym">GPR</span></div><small><span id="hero-gpr-date">Historical</span><span class="risk-quote" id="hero-gpr-value">—</span></small><canvas id="hero-gpr-spark" aria-hidden="true"></canvas></div>
+<div class="market" data-market="gold"><div class="top"><span>Gold</span><span class="sym">XAU</span></div><small>Precious metals <span class="hero-quote">—</span></small><canvas data-chart="0"></canvas></div>
+<div class="market" data-market="sp500"><div class="top"><span>S&P 500</span><span class="sym">SPX</span></div><small>US equities <span class="hero-quote">—</span></small><canvas data-chart="1"></canvas></div>
+<div class="market" data-market="brent"><div class="top"><span>Brent Oil</span><span class="sym">BRENT</span></div><small>Energy <span class="hero-quote">—</span></small><canvas data-chart="2"></canvas></div>
+<div class="market" data-market="usd"><div class="top"><span>US Dollar</span><span class="sym">USD</span></div><small>Currency <span class="hero-quote">—</span></small><canvas data-chart="3"></canvas></div>
+</aside>
+</section>
+<div class="caption-center"><span>●</span> &nbsp; GLOBAL SHOCK NETWORK &nbsp; · &nbsp; DRAG TO ROTATE</div>
+<footer class="foot"><div class="note">Shock paths are illustrative · Market charts use the project’s historical dataset.</div><div class="controls"><button class="control" id="toggle" aria-pressed="false" aria-label="Pause globe animation"><svg viewBox="0 0 16 16"><path d="M5 3v10M11 3v10"/></svg><span>Pause</span></button><button class="control" id="routes" aria-pressed="true"><svg viewBox="0 0 16 16"><path d="M3 12Q7 0 13 4"/><circle cx="3" cy="12" r="1.5"/><circle cx="13" cy="4" r="1.5"/></svg><span>Shock paths</span></button><button class="control" id="reset"><svg viewBox="0 0 16 16"><path d="M3 7a5 5 0 1 1 1 5M3 2v5h5"/></svg><span>Reset</span></button></div></footer>
+</main>
+<section id="event-impact" class="overview event-overview" aria-labelledby="event-heading">
+<div class="overview-inner">
+<div class="overview-head"><div><div class="eyebrow">Geopolitical events &amp; market reactions</div><h2 id="event-heading">Market Impact Analysis</h2><p>Compare market reactions to geopolitical shocks on one timeline: event context, returns, geopolitical risk and realized volatility.</p></div><div class="dataset"><span class="archive-dot"></span><div><strong>Event Impact Analysis</strong><small>Historical observations · curated events</small></div></div></div>
+<div class="event-toolbar"><div class="event-control"><label for="event-select">Analyze an event</label><select id="event-select" aria-label="Select a historical event"><option>Loading events…</option></select></div><div class="event-period-info"><span>Selected event date</span><strong id="event-toolbar-date">—</strong></div><a href="#event-library" class="secondary-btn">Browse event library</a></div>
+<div id="event-error" hidden role="alert">Could not load market history. Please refresh.</div>
+<div class="event-layout">
+<div class="event-content">
+<article class="chart-panel joined-panel"><div class="chart-head"><div><div class="chart-kicker">LINKED MARKET TIMELINE</div><h3 id="linked-title">Cross-asset performance</h3><div class="chart-description" id="linked-baseline">Normalized index</div></div><button class="secondary-btn" id="linked-export">Download CSV</button></div>
+<div class="chart-controls joined-controls"><div class="segmented" role="group" aria-label="Timeline window"><button data-event-range="30" aria-pressed="false">30D</button><button data-event-range="90" aria-pressed="true">90D</button><button data-event-range="365" aria-pressed="false">1Y</button><button data-event-range="ALL" aria-pressed="false">ALL</button></div><span class="event-range-label" id="event-range-label"></span></div>
+<div id="linked-legend" class="linked-legend" aria-label="Show or hide market series"></div>
+<div class="joined-chart-wrap"><canvas id="joined-chart" tabindex="0" aria-label="Combined historical price index for four assets. Use left and right arrow keys to explore dates."></canvas><div class="chart-tooltip" id="joined-tooltip" hidden></div></div>
+<div class="linked-gpr-header"><span>Geopolitical Risk Index</span><span>Same time axis · index points</span></div><div class="gpr-inline-summary" aria-label="GPR context for the displayed window"><div><small>Window mean</small><strong id="linked-gpr-mean">—</strong></div><div><small>Window peak</small><strong id="linked-gpr-peak">—</strong><small id="linked-gpr-peak-date"></small></div><div><small>On event date</small><strong id="linked-gpr-event">—</strong></div></div>
+<div class="joined-gpr-wrap"><canvas id="joined-gpr" tabindex="0" aria-label="GPR index synchronized with market timeline"></canvas></div>
+<div id="joined-event-tags" class="event-tags" aria-label="Events in this period"></div>
+<div class="chart-disclaimer" id="joined-method">All four assets use common observed trading dates. GPR uses the original daily date. Event markers show historical context, not proof of causation.</div></article>
+<article class="table-panel event-phases"><div class="table-title"><div><h3>Before, initial response &amp; after</h3><p id="event-session-date">Selected event · shared trading sessions</p></div><span class="table-note">Compounded return (%)</span></div><div class="table-scroll"><table><thead><tr><th><span class="gold-copy">Asset</span></th><th>Before<br><small>−10 to −1</small></th><th>Initial response<br><small>0 to +4</small></th><th>After<br><small>+5 to +14</small></th></tr></thead><tbody id="event-phase-table"></tbody></table></div><div class="chart-disclaimer">Session 0 is the first date on or after the event when all four assets have recorded prices; phase returns include the move from the preceding shared session. Event-study windows follow the notebook, extended to common dates for four-asset comparison.</div></article>
+</div>
+<aside class="event-sidebar">
+<article class="event-card selected-event"><div class="chart-kicker">SELECTED EVENT</div><div class="selected-event-tag"><span id="e-type">Geopolitical conflict</span><span id="e-origin">Notebook event</span></div><h3 id="e-title">Russian invasion of Ukraine</h3><div class="event-date" id="e-date">24 Feb 2022</div><h4>What happened</h4><p id="e-description"></p><h4>Why it matters</h4><p id="e-channel"></p><a class="event-source" id="e-source" target="_blank" rel="noopener noreferrer">Official source</a><div class="event-observed"><div class="chart-kicker">OBSERVED INITIAL RESPONSE</div><p id="e-observation"></p><small>From the project data, not a causal estimate.</small><div class="event-gpr-context"><h4>Geopolitical risk around the event</h4><div><span>10 days before</span><strong id="e-gpr-before">—</strong></div><div><span>Event day through +4 days</span><strong id="e-gpr-after">—</strong></div><small>Mean daily GPR · index points, recorded dates only</small></div></div></article>
+<article class="event-card event-list-card" id="event-library"><div class="chart-kicker">EVENT LIBRARY</div><h3>Explore historical shocks</h3><div style="display:grid; gap:10px; margin-bottom:15px;">
+
+    <input id="event-search"
+           type="text"
+           placeholder="Search curated events"
+           class="control">
+
+    <input id="event-date-filter"
+           type="date"
+           class="control">
+
+    <input id="event-type-filter"
+           type="text"
+           placeholder="Event type (e.g. Trade policy)"
+           class="control">
+
+    <button id="event-search-btn" class="secondary-btn">
+        Search Events
+    </button>
+
+    <button id="event-clear-btn" class="secondary-btn">
+        Clear Filters
+    </button>
+
+</div>
+
+<div id="event-load-status" class="chart-disclaimer"></div>
+
+<div id="event-list"></div>
+
+<div style="display:flex; justify-content:space-between;
+            align-items:center; gap:8px; margin-top:15px;">
+
+    <button id="event-prev" class="secondary-btn">
+        Previous
+    </button>
+
+    <span id="event-page">Page 1</span>
+
+    <button id="event-next" class="secondary-btn">
+        Next
+    </button>
+
+</div></article>
+</aside>
+</div>
+<article class="table-panel joint-correlation" id="event-correlation">
+<div class="table-title"><div><h3>Cross-asset correlation around the event</h3><p id="correlation-event-label">Compare market relationships across the same event-study phases.</p></div><span class="table-note">Pearson r · shared-session returns</span></div>
+<div class="phase-corr-grid" id="phase-corr-grid" aria-live="polite"></div>
+<div class="phase-corr-bottom"><div class="phase-corr-shift"><div class="chart-kicker">LARGEST BEFORE-TO-AFTER SHIFT</div><strong id="corr-shift">—</strong><p id="corr-shift-detail"></p></div><div class="phase-corr-key"><div class="corr-scale"><i></i><span>−1 · opposite</span><span>0 · weak linear link</span><span>+1 · same direction</span></div><p>Color shows strength and direction of association, not gain or loss.</p></div></div>
+<details class="corr-method"><summary>How to read this analysis</summary><p>Session 0 is the first shared trading date on or after the selected event. Before: −10 to −1; initial response: 0 to +4; after: +5 to +14. Each return includes the move from the preceding shared session. These fixed study windows are independent of the chart's display period and do not represent the full duration of a conflict. Missing or constant returns produce no estimate. The short windows, especially the five-session initial response, make correlations unstable; they are descriptive, not evidence of causation or a trading signal.</p></details>
+</article>
+<article class="table-panel joint-correlation" id="market-sensitivity"><div class="table-title"><div><h3>Market sensitivity to geopolitical risk</h3><p>How the GPR moves with asset volatility in the selected timeline window.</p></div><span class="table-note">Same-date observations</span></div><div class="table-scroll"><table><thead><tr><th><span class="gold-copy">Asset</span></th><th><span class="gold-copy">Mean trailing volatility</span></th><th><span class="gold-copy">GPR vs. volatility (r)</span></th><th><span class="gold-copy">Matched dates</span></th></tr></thead><tbody id="risk-sensitivity-table"></tbody></table></div><div class="chart-disclaimer">Volatility is the annualized sample standard deviation of the preceding 20 observed session returns for each asset, including the selected date. Pearson r uses matched GPR and volatility dates in the displayed window. Positive r indicates a tendency for higher GPR to accompany higher volatility; correlation is not causal or predictive evidence.</div></article>
+<div class="source-note"><strong>Methodology</strong><p>Market and GPR observations come from Market_Aftershock_PreML.csv. The three notebook events are retained, and additional context events have separately linked official sources. This is a curated illustration of historical shocks, not an exhaustive event database. GPR remains a descriptive series, not a predictive feature. Market prices have not been independently verified against upstream providers.</p></div>
+</div></section>
+<section class="overview" id="market-overview" aria-labelledby="overview-title">
+  <div class="overview-inner">
+    <div class="overview-head">
+      <div><div class="eyebrow">Market intelligence</div><h2 id="overview-title">Asset Explorer</h2><p>Investigate individual asset prices, returns, volatility and drawdowns in more detail.</p></div>
+      <div class="dataset"><span class="archive-dot"></span><div><strong>Historical dataset</strong><small id="coverage">Loading project data…</small></div></div>
+    </div>
+    <a class="gpr-bridge" href="#event-impact"><div class="gpr-icon"><span>GPR</span></div><div class="bridge-copy"><strong>Geopolitical Risk Index</strong><small id="bridge-date">Historical index · loading</small></div><div class="bridge-value"><strong id="bridge-gpr">—</strong><small id="bridge-change">Index point change</small></div><canvas id="bridge-spark" aria-hidden="true"></canvas><span class="bridge-link">Compare with markets</span></a>
+    <div id="data-error" role="alert" hidden>Market data could not be loaded. Please refresh the page.</div>
+    <div class="asset-grid" id="asset-cards" aria-label="Choose market"></div>
+    <div class="analysis-grid">
+      <article class="chart-panel">
+        <div class="chart-head"><div><div class="chart-kicker">HISTORICAL PERFORMANCE</div><h3 id="chart-title">Gold price</h3><div id="chart-unit" class="chart-description">USD per troy ounce</div></div><button class="secondary-btn" id="export" type="button" title="Download visible data as CSV">Download CSV</button></div>
+        <div class="chart-controls"><div class="segmented" role="group" aria-label="Chart type"><button data-mode="price" aria-pressed="true">Price</button><button data-mode="compare" aria-pressed="false">Compare</button><button data-mode="drawdown" aria-pressed="false">Drawdown</button></div><div class="segmented ranges" role="group" aria-label="Time range"><button data-range="1M" aria-pressed="false">1M</button><button data-range="3M" aria-pressed="true">3M</button><button data-range="1Y" aria-pressed="false">1Y</button><button data-range="5Y" aria-pressed="false">5Y</button><button data-range="ALL" aria-pressed="false">ALL</button></div></div>
+        <div class="chart-wrap"><canvas id="main-chart" tabindex="0" aria-label="Historical price line chart. Use left and right arrow keys to inspect dates."></canvas><div class="chart-tooltip" id="chart-tooltip" hidden></div></div>
+        <div class="chart-legend" id="chart-legend"></div><div class="chart-disclaimer" id="chart-span"></div>
+      </article>
+      <aside class="risk-panel">
+        <div class="chart-kicker">SELECTED PERIOD</div><h3 id="risk-title">Gold risk snapshot</h3><p class="risk-subtitle" id="risk-period"></p>
+        <div class="risk-metric"><span>Period return</span><strong id="period-return">—</strong><small>First to last observed price</small></div>
+        <div class="risk-metric"><span>Annualized volatility</span><strong id="period-vol">—</strong><small>Std. dev. of session returns × √252</small></div>
+        <div class="risk-metric"><span>Maximum drawdown</span><strong id="period-dd">—</strong><small>Largest peak-to-trough decline</small></div>
+        <div class="risk-metric last"><span>Trading observations</span><strong id="period-count">—</strong><small>Valid recorded sessions</small></div>
+      </aside>
+    </div>
+    <article class="table-panel"><div class="table-title"><div><h3>Cross-market comparison</h3><p id="table-period">Performance within the selected period</p></div><a class="secondary-btn" href="#event-impact">Explore linked market events</a></div><div class="table-scroll"><table><thead><tr><th scope="col"><span class="gold-copy">Asset</span></th><th scope="col"><span class="gold-copy">Latest price</span></th><th scope="col"><span class="gold-copy">Last recorded</span></th><th scope="col"><span class="gold-copy">Period return</span></th><th scope="col"><span class="gold-copy">Ann. volatility</span></th><th scope="col"><span class="gold-copy">Max drawdown</span></th></tr></thead><tbody id="market-table"></tbody></table></div></article>
+    <div class="source-note"><strong>Data methodology</strong><p>Source: Market_Aftershock_PreML.csv, the project's historical analysis input. Only valid observed trading-session prices are plotted; no missing prices are filled. This is a historical snapshot, not a live feed or point-in-time forecasting dataset; values have not been independently verified against upstream providers. Comparison is rebased to 100 on each asset's first recorded session in the selected window.</p></div>
+  </div>
+</section>
+
+<section class="overview outlook-section" id="ai-outlook" aria-labelledby="outlook-title">
+ <div class="overview-inner">
+  <div class="overview-head"><div><div class="eyebrow">Market outlook</div><h2 id="outlook-title">AI Volatility Forecast</h2><p>Future risk estimates for the four assets covered by the project's predictive models.</p></div><div class="integration-status"><span class="status-ring"></span><span class="gold-copy"> Project results loading</span></div></div>
+  <div class="forecast-grid">
+    <article class="forecast-card" data-market="Gold" style="--asset:#efc75a"><div class="forecast-top"><div class="asset-icon gold-icon">Au</div><div><h3>Gold</h3><span>XAU · Precious metals</span></div><span class="horizon-tag"><span class="gold-copy">5 sessions</span></span></div><div class="forecast-label">Predicted future volatility</div><div class="forecast-value">— <small>Awaiting model</small></div><div class="forecast-plot" role="img" aria-label="Empty forecast chart; model outputs have not been connected"><div class="chart-await"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 26V6M5 26h23M10 19l5-5 5 3 7-8" stroke-dasharray="3 3"/></svg><span>Forecast data not connected</span></div></div><div class="forecast-footer"><span>Forecast date <strong>—</strong></span><span>Model status <strong>Pending</strong></span></div></article>
+    <article class="forecast-card" data-market="SP500" style="--asset:#76b5f4"><div class="forecast-top"><div class="asset-icon equity-icon">SP</div><div><h3>S&amp;P 500</h3><span>SPX · US equities</span></div><span class="horizon-tag"><span class="gold-copy">5 sessions</span></span></div><div class="forecast-label">Predicted future volatility</div><div class="forecast-value">— <small>Awaiting model</small></div><div class="forecast-plot" role="img" aria-label="Empty forecast chart; model outputs have not been connected"><div class="chart-await"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 26V6M5 26h23M10 19l5-5 5 3 7-8" stroke-dasharray="3 3"/></svg><span>Forecast data not connected</span></div></div><div class="forecast-footer"><span>Forecast date <strong>—</strong></span><span>Model status <strong>Pending</strong></span></div></article>
+    <article class="forecast-card" data-market="Brent" style="--asset:#d99a70"><div class="forecast-top"><div class="asset-icon gold-icon">BR</div><div><h3>Brent Oil</h3><span>BRENT · Energy</span></div><span class="horizon-tag"><span class="gold-copy">5 sessions</span></span></div><div class="forecast-label">Predicted future volatility</div><div class="forecast-value">— <small>Awaiting model</small></div><div class="forecast-plot" role="img" aria-label="Empty forecast chart; model outputs have not been connected"><div class="chart-await"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 26V6M5 26h23M10 19l5-5 5 3 7-8" stroke-dasharray="3 3"/></svg><span>Forecast data not connected</span></div></div><div class="forecast-footer"><span>Forecast date <strong>—</strong></span><span>Model status <strong>Pending</strong></span></div></article>
+    <article class="forecast-card" data-market="Dollar" style="--asset:#69c6a5"><div class="forecast-top"><div class="asset-icon equity-icon">USD</div><div><h3>US Dollar</h3><span>USD · Currency</span></div><span class="horizon-tag"><span class="gold-copy">5 sessions</span></span></div><div class="forecast-label">Predicted future volatility</div><div class="forecast-value">— <small>Awaiting model</small></div><div class="forecast-plot" role="img" aria-label="Empty forecast chart; model outputs have not been connected"><div class="chart-await"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 26V6M5 26h23M10 19l5-5 5 3 7-8" stroke-dasharray="3 3"/></svg><span>Forecast data not connected</span></div></div><div class="forecast-footer"><span>Forecast date <strong>—</strong></span><span>Model status <strong>Pending</strong></span></div></article>
+  </div>
+  <article class="table-panel model-panel"><div class="table-title"><div><h3>Model evaluation</h3><p>Holdout test performance for the eight research models. Lower RMSE and MAE are better; negative R² indicates poor fit relative to the test mean.</p></div></div><div class="table-scroll"><table><thead><tr><th><span class="gold-copy">Market</span></th><th><span class="gold-copy">Variant</span></th><th><span class="gold-copy">Model</span></th><th><span class="gold-copy">RMSE</span></th><th><span class="gold-copy">MAE</span></th><th><span class="gold-copy">R²</span></th><th><span class="gold-copy">Status</span></th></tr></thead><tbody id="model-results"><tr><td><i class="row-symbol" style="background:#efc75a"></i>Gold</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="quiet-state"><span class="gold-copy">Not connected</span></span></td></tr><tr><td><i class="row-symbol" style="background:#76b5f4"></i>S&amp;P 500</td><td>—</td><td>—</td><td>—</td><td>—</td><td><span class="quiet-state"><span class="gold-copy">Not connected</span></span></td></tr></tbody></table></div></article>
+<article class="table-panel"><div class="table-title"><div><h3>Geopolitical feature contribution</h3><p>Baseline vs Extended · holdout RMSE and Diebold–Mariano test (5% significance threshold).</p></div></div><div class="table-scroll"><table><thead><tr><th>Market</th><th>Baseline RMSE</th><th>Extended RMSE</th><th>RMSE improvement</th><th>p-value</th><th>Significant?</th></tr></thead><tbody id="geo-results"><tr><td colspan="6">Waiting for project exports</td></tr></tbody></table></div><div class="chart-disclaimer">Forecast differences are not causal estimates. Statistical significance requires p &lt; 0.05.</div></article><article class="table-panel"><div class="table-title"><div><h3>Forecast history</h3><p id="forecast-history-summary">Recorded prediction runs · no interpolated observations.</p></div></div><div class="table-scroll"><table><thead><tr><th>Forecast date</th><th>Gold Baseline</th><th>Gold Extended</th><th>S&amp;P Baseline</th><th>S&amp;P Extended</th><th>Brent Baseline</th><th>Brent Extended</th><th>Dollar Baseline</th><th>Dollar Extended</th><th>Status</th></tr></thead><tbody id="forecast-history"><tr><td colspan="10">Waiting for project exports</td></tr></tbody></table></div></article>
+  <div class="outlook-note"><strong>What the model predicts</strong><p>Expected standard deviation of daily percentage returns across five trading sessions (non-annualized). The research forecasts do not predict price direction or returns and are not buy/sell signals.</p></div>
+ </div>
+</section>
+<section class="overview insights-section" id="investor-insights" aria-labelledby="insights-title">
+ <div class="overview-inner">
+  <div class="overview-head"><div><div class="eyebrow">Decision support</div><h2 id="insights-title">Investor Insights</h2><p>Combine observed market reactions with validated forecasts to evaluate risk and opportunity.</p></div><div class="integration-status"><span class="status-ring"></span><span class="gold-copy"> Recommendations pending</span></div></div>
+  <div class="insight-layout">
+    <article class="insight-main"><div class="chart-kicker">INVESTMENT OUTLOOK</div><div class="insight-heading"><div class="insight-emblem"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 3l11 5v8c0 7-6 11-11 13C11 27 5 23 5 16V8l11-5z"/><path d="M9 18l5-5 4 4 5-6"/></svg></div><h3>Research forecasts only</h3></div><p>The latest project results are research candidates and include experimental direction estimates but do not establish reliable trading direction. Recommendations remain unavailable.</p><div class="insight-data"><div><span>Preferred asset</span><strong>—</strong></div><div><span>Risk assessment</span><strong>—</strong></div><div><span>Investment rationale</span><strong id="decision-status">Pending</strong></div></div><div class="insight-foot">Research decision support · No buy or sell signal is currently available.</div></article>
+    <article class="event-card insight-evidence"><div class="chart-kicker">HISTORICAL EVIDENCE</div><h3 id="insight-event">Selected event</h3><p id="insight-event-date" class="event-date"></p><p>Observed returns across the first five shared trading sessions around the selected event.</p><div id="insight-historical"></div><a class="event-source" href="#event-impact">Review event analysis</a><div class="chart-disclaimer">Historical reactions are not forecasts of future returns.</div></article>
+  </div>
+  <article class="table-panel model-panel"><div class="table-title"><div><h3>Five-session price direction &amp; volatility</h3><p id="direction-status">Direction snapshot not included in upload.</p><p>UP means positive return; NOT UP includes flat or negative returns. Model probabilities are not calibrated confidence. No validated trading signal.</p></div></div><div class="table-scroll"><table><thead><tr><th>Market</th><th>Variant</th><th>Direction</th><th>Model P(UP)</th><th>Volatility</th><th>Test accuracy</th><th>Majority accuracy</th><th>Balanced accuracy</th><th>ROC AUC</th></tr></thead><tbody id="direction-results"></tbody></table></div></article>
+ </div>
+</section>
+<section class="overview data-section" id="data-status" aria-labelledby="status-title">
+ <div class="overview-inner">
+  <div class="overview-head"><div><div class="eyebrow">Data availability</div><h2 id="status-title">Data Status</h2><p>Track the last available observations and the automated pipeline's readiness.</p></div><div class="integration-status"><span class="status-ring"></span><span class="gold-copy" id="data-mode"> Historical snapshot</span></div></div>
+  <article class="table-panel"><div class="table-title"><div><h3>Source coverage</h3><p>Observed dates in the historical chart datasets. These are distinct from the latest project-pipeline inputs.</p></div><span class="quiet-state"><span class="gold-copy">Historical market charts</span></span></div><div class="table-scroll"><table><thead><tr><th><span class="gold-copy">Data source</span></th><th><span class="gold-copy">Latest recorded observation</span></th><th><span class="gold-copy">Coverage mode</span></th></tr></thead><tbody id="source-coverage"><tr><td colspan="3">Loading dataset coverage…</td></tr></tbody></table></div></article>
+<article class="table-panel"><div class="table-title"><div><h3>Latest pipeline run</h3><p id="pipeline-run-date">Waiting for project exports</p></div><span class="quiet-state" id="pipeline-run-status">—</span></div><div class="run-metrics" id="run-metrics"></div><div class="table-scroll"><table><thead><tr><th>Pipeline source</th><th>Observation date (derived)</th><th>Age at run</th><th>Status</th></tr></thead><tbody id="pipeline-freshness"><tr><td colspan="4">Waiting for project exports</td></tr></tbody></table></div><div class="chart-disclaimer">Ages come from the exported monitoring report, not a live feed. Source calendar and availability must be reviewed. Current website uses a published snapshot; local synchronization does not automatically publish it online.</div></article>
+  <div class="pipeline-status"><div><span class="pipeline-mark recorded"></span><div><strong>Historical data</strong><small>Available on dashboard</small></div></div><div><span class="pipeline-mark"></span><div><strong>Scheduled data refresh</strong><small>Not connected</small></div></div><div><span class="pipeline-mark"></span><div><strong>Prediction engine</strong><small>Not connected</small></div></div><div><span class="pipeline-mark"></span><div><strong>Investor signals</strong><small>Not connected</small></div></div></div>
+ </div>
+</section>
+<div class="site-footer"><span>MARKET <b>AFTERSHOCK</b></span><span>Geopolitical market intelligence · Research project</span><a href="#hero">Back to top</a></div>
+<script src="globe.js"></script><script src="market.js"></script><script src="events.js?v=2"></script><script src="outlook.js?v=4"></script>
+<script src="direction.js"></script>
+</body></html>

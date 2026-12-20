@@ -1,0 +1,344 @@
+{
+  "schema_version": 1,
+  "source": "Project pipeline exports",
+  "forecast_date": "2026-12-20",
+  "generated_at": "2026-12-20T14:46:21.067963+00:00",
+  "status": "Research Candidate - Source Review Required",
+  "horizon": 5,
+  "pipeline": {
+    "dataset_rows": 5011,
+    "features": 47,
+    "models": 8,
+    "history_rows": 12,
+    "sources_requiring_review": 1,
+    "execution_status": "Success"
+  },
+  "latest": [
+    {
+      "date": "2026-12-20",
+      "experiment": "Gold_Volatility_Baseline",
+      "market": "Gold",
+      "variant": "Baseline",
+      "volatility": 1.2715336536098434,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.627907+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Gold_Volatility_Extended",
+      "market": "Gold",
+      "variant": "Extended",
+      "volatility": 1.5929735209958076,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.632519+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "SP500_Volatility_Baseline",
+      "market": "SP500",
+      "variant": "Baseline",
+      "volatility": 1.344716647082651,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.690760+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "SP500_Volatility_Extended",
+      "market": "SP500",
+      "variant": "Extended",
+      "volatility": 1.3212337825948983,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Brent_Volatility_Baseline",
+      "market": "Brent",
+      "variant": "Baseline",
+      "volatility": 2.456511895256016,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Brent_Volatility_Extended",
+      "market": "Brent",
+      "variant": "Extended",
+      "volatility": 2.456511895256016,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Dollar_Volatility_Baseline",
+      "market": "Dollar",
+      "variant": "Baseline",
+      "volatility": 0.37443677057888225,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.762819+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Dollar_Volatility_Extended",
+      "market": "Dollar",
+      "variant": "Extended",
+      "volatility": 0.8057871095206499,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.762819+00:00"
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-19",
+      "experiment": "Gold_Volatility_Baseline",
+      "market": "Gold",
+      "variant": "Baseline",
+      "volatility": 1.2707086823973726,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-19T20:37:42.625304+00:00"
+    },
+    {
+      "date": "2026-12-19",
+      "experiment": "Gold_Volatility_Extended",
+      "market": "Gold",
+      "variant": "Extended",
+      "volatility": 1.5902969361960684,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-19T20:37:42.627700+00:00"
+    },
+    {
+      "date": "2026-12-19",
+      "experiment": "SP500_Volatility_Baseline",
+      "market": "SP500",
+      "variant": "Baseline",
+      "volatility": 1.3447166470826517,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-19T20:37:42.697218+00:00"
+    },
+    {
+      "date": "2026-12-19",
+      "experiment": "SP500_Volatility_Extended",
+      "market": "SP500",
+      "variant": "Extended",
+      "volatility": 1.3212337825948983,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-19T20:37:42.724579+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Brent_Volatility_Baseline",
+      "market": "Brent",
+      "variant": "Baseline",
+      "volatility": 2.456511895256016,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Brent_Volatility_Extended",
+      "market": "Brent",
+      "variant": "Extended",
+      "volatility": 2.456511895256016,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Dollar_Volatility_Baseline",
+      "market": "Dollar",
+      "variant": "Baseline",
+      "volatility": 0.37443677057888225,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.762819+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Dollar_Volatility_Extended",
+      "market": "Dollar",
+      "variant": "Extended",
+      "volatility": 0.8057871095206499,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.762819+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Gold_Volatility_Baseline",
+      "market": "Gold",
+      "variant": "Baseline",
+      "volatility": 1.2715336536098434,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.627907+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "Gold_Volatility_Extended",
+      "market": "Gold",
+      "variant": "Extended",
+      "volatility": 1.5929735209958076,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.632519+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "SP500_Volatility_Baseline",
+      "market": "SP500",
+      "variant": "Baseline",
+      "volatility": 1.344716647082651,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.690760+00:00"
+    },
+    {
+      "date": "2026-12-20",
+      "experiment": "SP500_Volatility_Extended",
+      "market": "SP500",
+      "variant": "Extended",
+      "volatility": 1.3212337825948983,
+      "status": "Research Candidate - Source Review Required",
+      "generated_at": "2026-12-20T14:46:20.746587+00:00"
+    }
+  ],
+  "evaluation": [
+    {
+      "experiment": "Gold_Volatility_Baseline",
+      "model": "Ridge",
+      "split": "Test",
+      "rmse": 0.7480531201991791,
+      "mae": 0.49084120184004065,
+      "r2": 0.01387712471494007
+    },
+    {
+      "experiment": "Gold_Volatility_Extended",
+      "model": "Ridge",
+      "split": "Test",
+      "rmse": 0.7471531541453434,
+      "mae": 0.49038801293480894,
+      "r2": 0.01624846235591859
+    },
+    {
+      "experiment": "SP500_Volatility_Baseline",
+      "model": "Random Forest",
+      "split": "Test",
+      "rmse": 0.6708540246025602,
+      "mae": 0.3760222517548235,
+      "r2": -0.06767476699440733
+    },
+    {
+      "experiment": "SP500_Volatility_Extended",
+      "model": "Random Forest",
+      "split": "Test",
+      "rmse": 0.6705194641493174,
+      "mae": 0.3769191788323624,
+      "r2": -0.06661011605357747
+    },
+    {
+      "experiment": "Brent_Volatility_Baseline",
+      "model": "Regularized HistGradientBoosting",
+      "split": "Test",
+      "rmse": 2.4185521057591792,
+      "mae": 1.6027350866443963,
+      "r2": -0.5664667080925185
+    },
+    {
+      "experiment": "Brent_Volatility_Extended",
+      "model": "Regularized HistGradientBoosting",
+      "split": "Test",
+      "rmse": 2.4185521057591792,
+      "mae": 1.6027350866443963,
+      "r2": -0.5664667080925185
+    },
+    {
+      "experiment": "Dollar_Volatility_Baseline",
+      "model": "Ridge",
+      "split": "Test",
+      "rmse": 0.13548835244464155,
+      "mae": 0.10721248083344495,
+      "r2": -0.09503663053565692
+    },
+    {
+      "experiment": "Dollar_Volatility_Extended",
+      "model": "Ridge",
+      "split": "Test",
+      "rmse": 0.13217765211961816,
+      "mae": 0.10292905351114655,
+      "r2": -0.04217533393377759
+    }
+  ],
+  "freshness": [
+    {
+      "source": "Gold",
+      "date": "2026-12-20",
+      "age_days": 2,
+      "status": "Within Preliminary Limit"
+    },
+    {
+      "source": "SP500",
+      "date": "2026-12-20",
+      "age_days": 3,
+      "status": "Within Preliminary Limit"
+    },
+    {
+      "source": "Brent",
+      "date": "2026-12-20",
+      "age_days": 5,
+      "status": "Within Preliminary Limit"
+    },
+    {
+      "source": "Dollar",
+      "date": "2026-12-20",
+      "age_days": 9,
+      "status": "Review Required"
+    }
+  ],
+  "geo": [
+    {
+      "market": "Gold",
+      "baseline_rmse": 0.7480531201991791,
+      "extended_rmse": 0.7471531541453434,
+      "improvement_pct": 0.12030777354368363
+    },
+    {
+      "market": "SP500",
+      "baseline_rmse": 0.6708540246025602,
+      "extended_rmse": 0.6705194641493174,
+      "improvement_pct": 0.04987082747859595
+    },
+    {
+      "market": "Brent",
+      "baseline_rmse": 2.4185521057591792,
+      "extended_rmse": 2.4185521057591792,
+      "improvement_pct": 0.0
+    },
+    {
+      "market": "Dollar",
+      "baseline_rmse": 0.13548835244464155,
+      "extended_rmse": 0.13217765211961816,
+      "improvement_pct": 2.4435313185877714
+    }
+  ],
+  "significance": [
+    {
+      "market": "Gold",
+      "dm": 1.7149413574966972,
+      "p_value": 0.08700139897560134,
+      "significant": false
+    },
+    {
+      "market": "SP500",
+      "dm": 0.17569132413077446,
+      "p_value": 0.860612605921452,
+      "significant": false
+    },
+    {
+      "market": "Brent",
+      "dm": null,
+      "p_value": null,
+      "significant": null
+    },
+    {
+      "market": "Dollar",
+      "dm": 2.179833201343308,
+      "p_value": 0.02976751193759975,
+      "significant": true
+    }
+  ]
+}
