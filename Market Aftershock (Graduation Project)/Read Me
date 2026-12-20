@@ -1,0 +1,290 @@
+# MARKET AFTERSHOCK
+
+**Geopolitical Risk Analysis & Financial Market Volatility Forecasting**
+
+DEPI Graduation Project | AI & Data Science Track
+
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-scikit--learn-F7931E)
+![Status](https://img.shields.io/badge/Status-Research%20Prototype-9C7B35)
+
+## Overview
+
+Market Aftershock is an end-to-end data science project investigating how geopolitical developments relate to financial market behavior, and whether historical geopolitical information adds predictive value beyond conventional financial indicators.
+
+The project combines historical market observations, geopolitical risk indicators, and large-scale event data to study market responses, engineer point-in-time features, compare machine learning models, and automate daily volatility forecasts.
+
+**The historical analysis and financial predictors cover four financial indicators:** gold, the S&P 500, Brent crude oil, and the broad U.S. dollar index. The final forecasting models predict **five-trading-session volatility for gold and the S&P 500**, using information from all four financial series.
+
+## Objectives
+
+- Build a unified dataset from financial and geopolitical sources.
+- Analyze historical trends, returns, volatility, drawdowns, and cross-market relationships.
+- Examine market behavior before, during, and after major geopolitical and global disruptions.
+- Evaluate whether geopolitical indicators improve volatility forecasts beyond financial indicators alone.
+- Reduce look-ahead bias through point-in-time data preparation and chronological evaluation.
+- Develop an automated research forecasting pipeline with data freshness checks and prediction history.
+
+## Data Sources
+
+| Dataset | Historical source / input | Role |
+| --- | --- | --- |
+| Brent crude oil | FRED / ALFRED — `DCOILBRENTEU` | USD per barrel; analysis and financial predictors |
+| S&P 500 | Historical index closes; FRED — `SP500` for updates | Index points; analysis, financial predictors, and forecast target |
+| Broad U.S. Dollar Index | FRED / ALFRED — `DTWEXBGS` | Index value; analysis and financial predictors |
+| Gold | GoldPrice.com historical CSV and daily close pages, with GitHub comparison records | USD per troy ounce; analysis, financial predictors, and forecast target |
+| Geopolitical Risk Index (GPR) | Daily GPR dataset | Descriptive risk analysis |
+| GDELT | Global Database of Events, Language, and Tone | Daily geopolitical event aggregation and extended model predictors |
+
+### Dataset coverage
+
+The historical study spans **January 2010 to November 2026**, with different last observation dates across sources.
+
+| Dataset | Start date | End date | Recorded observations |
+| --- | --- | --- | ---: |
+| Brent oil | 2010-01-04 | 2026-11-24 | 4,275 |
+| S&P 500 | 2010-01-04 | 2026-11-18 | 4,246 |
+| U.S. Dollar Index | 2010-01-04 | 2026-11-20 | 4,205 |
+| Gold | 2010-01-04 | 2026-11-27 | 4,243 |
+| GPR | 2010-01-01 | 2026-11-16 | 6,164 |
+| GDELT | 2010-01-01 | 2026-11-27 | 223,295,892 |
+
+These counts come from the notebook's saved dataset coverage summary. GDELT observations are recorded event entries associated with news coverage, not a count of distinct real-world conflicts.
+
+The integrated historical calendar contains **6,175 rows**. The exported pre-ML daily dataset contains **4,988 rows and 99 columns**, covering April 2013 to November 2026. This is distinct from the broader historical study period.
+
+## Project Workflow
+
+```mermaid
+flowchart TD
+    A[Financial and geopolitical data] --> B[Data cleaning and validation]
+    B --> C[Exploratory analysis and daily integration]
+    C --> D[Feature engineering and point-in-time alignment]
+    D --> E[Baseline and extended experiments]
+    E --> F[Chronological model training and validation]
+    F --> G[Held-out testing and explainability]
+    G --> H[Saved models and prediction engine]
+    H --> I[Automated daily updates and monitoring]
+```
+
+### 1. Data cleaning and exploratory analysis
+
+- Market data quality checks, including missing values, duplicates, invalid prices, and date consistency.
+- Large-scale GDELT processing with Polars and daily event aggregation.
+- Historical trend analysis, descriptive statistics, daily returns, moving averages, rolling volatility, and maximum drawdown.
+- Geopolitical conflict and cooperation categories, Goldstein scores, event tone, and media coverage.
+- Cross-market correlations, risk-group comparisons, and lagged market response analysis.
+
+### 2. Point-in-time feature engineering
+
+Financial features are constructed using historical observations, including lagged returns, moving averages, rolling volatility, previous prices, and observation-age indicators. Calendar features capture cyclical patterns.
+
+The forecasting methodology assumes a **00:00 UTC** cutoff:
+
+- Brent oil and U.S. dollar features are rebuilt from ALFRED vintage intervals using a conservative two-calendar-day snapshot rule, rather than substituting revised values.
+- Gold and S&P 500 predictors use preceding recorded observations.
+- GDELT features use a conservative two-day archive delay; release timing is based on a published schedule rather than verified historical delivery timestamps.
+- Missing-data flags and source age are retained.
+- GPR is included in descriptive analysis but excluded from the predictive feature sets because publication timing has not been verified.
+- Preprocessing is fitted on training data, and the final modeling pipeline refits preprocessing within each chronological cross-validation fold.
+
+### 3. Geopolitical analysis and event studies
+
+The notebook compares geopolitical risk indicators with future volatility using correlation analysis, risk quantiles, and non-overlapping sample checks. It also studies selected disruptions, including the 2019 Saudi oil facility crisis, COVID-19, and the 2022 Russia–Ukraine war.
+
+Event studies measure compound returns, daily volatility, maximum drawdown, cumulative abnormal returns, and rebased price paths across pre-event, initial-response, and post-event windows. These analyses are descriptive and do not establish causation.
+
+## Machine Learning
+
+### Prediction target
+
+The final models predict the standard deviation of daily percentage returns over a forward window of **five observed trading sessions, including the forecast session**. This measures expected volatility, not future price, direction, or a buy/sell signal.
+
+Two variants are evaluated for each target:
+
+| Variant | Input features | Raw feature count |
+| --- | --- | ---: |
+| Baseline | Gold, S&P 500, Brent oil, U.S. dollar, and calendar features | 42 |
+| Extended | Baseline features plus five GDELT-derived indicators | 47 |
+
+The extended variant adds average Goldstein score, conflict share, material-conflict share, normalized event intensity, and a geopolitical missing-data flag.
+
+### Models and evaluation
+
+- **Benchmarks:** historical mean, 7-session and 30-session volatility persistence, and a HAR-inspired model.
+- **Regression:** Linear Regression and Ridge.
+- **Tree-based models:** Random Forest and Histogram Gradient Boosting.
+- **Advanced boosting:** XGBoost, LightGBM, and CatBoost.
+
+Model selection includes feature redundancy analysis, regularization, purged five-fold time-series cross-validation, hyperparameter tuning, and validation RMSE. The best configurations are frozen, refitted on training plus validation observations, and evaluated on the held-out test period.
+
+| Split | Period boundary | Gold observations | S&P 500 observations |
+| --- | --- | ---: | ---: |
+| Training | Before 2023 | 2,410 | 2,422 |
+| Validation | 2023–2024 | 497 | 498 |
+| Test | 2025–November 2026 | 481 | 468 |
+
+The split logic excludes overlapping target windows at training and validation boundaries, and paired baseline/extended experiments use identical target dates and values.
+
+### Final test results
+
+The following values are from the final saved test evaluation in the notebook (MAE and RMSE are in daily-return volatility percentage points).
+
+| Market | Variant | Selected model | MAE | RMSE | R² |
+| --- | --- | --- | ---: | ---: | ---: |
+| Gold | Baseline | Ridge | 0.490841 | 0.748053 | 0.013877 |
+| Gold | Extended | Ridge | 0.490388 | 0.747153 | 0.016248 |
+| S&P 500 | Baseline | Random Forest | 0.376022 | 0.670854 | -0.067675 |
+| S&P 500 | Extended | Random Forest | 0.376919 | 0.670519 | -0.066610 |
+
+| Market | RMSE reduction from adding GDELT | Diebold–Mariano p-value |
+| --- | ---: | ---: |
+| Gold | 0.1203% | 0.087001 |
+| S&P 500 | 0.0499% | 0.860613 |
+
+The extended models achieved marginally lower test RMSE than their corresponding financial baselines, but neither improvement was statistically significant at the 5% level. The 30-session persistence benchmark slightly outperformed both gold ML models on RMSE, while the historical mean outperformed the S&P 500 ML models.
+
+These results demonstrate the importance of benchmark comparisons and honest out-of-sample evaluation. They do not establish a reliable trading advantage.
+
+### Explainability
+
+SHAP is used to analyze feature contributions through global importance rankings, bar plots, and beeswarm visualizations for the selected Ridge and Random Forest models.
+
+## Automated Daily Forecasting
+
+The notebook develops a standalone `daily_update.py` script that:
+
+1. Retrieves updated market data, ALFRED vintage intervals, and GDELT daily archives.
+2. Cleans and integrates newly collected observations.
+3. Recalculates point-in-time features and checks the saved model input schema.
+4. Loads the four trained pipelines and generates five-session volatility forecasts.
+5. Updates prediction history, data freshness reports, and execution logs.
+
+The saved notebook output records a successful daily refresh on **December 19, 2026**, validating 47 required features and executing four models. The dollar-index feed was flagged for freshness review, so the outputs were labeled research candidates requiring source review.
+
+Windows Task Scheduler integration is demonstrated with `run_daily_update.bat`. Automatic retraining is disabled in the configuration.
+
+## Technology Stack
+
+| Area | Tools |
+| --- | --- |
+| Development | Python, Jupyter Notebook |
+| Data processing | Pandas, NumPy, Polars |
+| Visualization | Matplotlib, Seaborn |
+| Machine learning | scikit-learn, XGBoost, LightGBM, CatBoost |
+| Statistical testing | SciPy |
+| Explainability | SHAP |
+| Data collection | FRED / ALFRED APIs, GDELT archives, Requests, Beautiful Soup |
+| Model persistence & automation | Joblib, CSV, Parquet, JSON, Python scripts, Windows Task Scheduler |
+
+## Project Structure
+
+The notebook builds or uses the following files and directories. Some are external inputs or generated artifacts and must be obtained or created separately if they have not been uploaded to the repository.
+
+```text
+Market-Aftershock/
+├── MARKET AFTERSHOCK - project restored(1).ipynb
+├── README.md
+├── Market_Aftershock_PreML.csv             # Required ML quick-start input
+├── Gold.csv                              # Historical gold data
+├── SP500.csv                             # Historical S&P 500 data
+├── oil.csv                               # Historical Brent data
+├── Dollar index.csv                     # Historical dollar index data
+├── GPR_Index.xls                         # Historical GPR data
+├── GEO_Cleaned.parquet                   # Large cleaned event dataset
+├── GEO_Available_Daily.csv                # Daily geopolitical aggregates
+├── ML_Ready_PIT/                         # Vintage data and ML experiment datasets
+├── Model_Training_PIT/                   # Tuning and model selection artifacts
+├── Final_Models_PIT/                     # Saved pipelines, results, and schemas
+├── Reference_Data/Historical_PIT.parquet  # Historical forecasting reference
+├── Daily_Updates/                        # Updated source data and reports
+├── Daily_Predictions/                    # Latest forecasts and history
+├── Automation/Logs/                      # Pipeline execution logs
+├── config.json
+├── daily_update.py
+└── run_daily_update.bat
+```
+
+## Getting Started
+
+### 1. Set up a Python environment
+
+The notebook records Python 3.12.10. From the project directory, create a virtual environment:
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+
+# Linux / macOS
+source .venv/bin/activate
+```
+
+Install the main notebook dependencies:
+
+```bash
+python -m pip install jupyter numpy pandas polars pyarrow xlrd matplotlib seaborn scikit-learn scipy joblib shap xgboost lightgbm catboost requests beautifulsoup4
+```
+
+The final model export also generates `Final_Models_PIT/requirements.txt` with recorded dependency versions. Use those versions when loading existing serialized model pipelines.
+
+### 2. Prepare the data
+
+For the machine learning workflow, place `Market_Aftershock_PreML.csv` next to the notebook.
+
+To rebuild the historical analysis, provide the original source datasets, geopolitical audit files and daily aggregates, and adjust any machine-specific file paths. The complete raw GDELT dataset can be large and is not required for the pre-ML quick start.
+
+### 3. Configure the FRED API key
+
+Obtain a key from [FRED](https://fred.stlouisfed.org/docs/api/api_key.html). Set the `FRED_API_KEY` environment variable locally or enter it privately when prompted by the notebook.
+
+### 4. Run the notebook
+
+```bash
+jupyter notebook
+```
+
+Open `MARKET AFTERSHOCK - project restored(1).ipynb`.
+
+For the pre-ML quick start, begin at **Market Aftershock | Point-in-time inputs** and run the analysis, preprocessing, training, and evaluation sections in order. The notebook's earlier historical sections retain their original outputs and require the original datasets and paths.
+
+The subsequent production-preparation and automation sections also require the original financial CSVs, the daily GDELT aggregates, internet access, and the generated model files. Run the Windows scheduling cells only if you intend to configure a scheduled task on your own machine.
+
+Once the daily script, model files, configuration, and reference data have been generated, the forecasting pipeline can be run independently:
+
+```bash
+python daily_update.py
+```
+
+## Limitations and Research Status
+
+- Geopolitical event data is affected by media coverage, source reporting practices, and missing archives.
+- Historical source availability is approximated by conservative timing rules; exact release timestamps and all historical price revisions are not verified.
+- GPR is excluded from ML predictors until its historical availability can be established.
+- Weak test R² values and limited benchmark improvements indicate that volatility remains difficult to predict.
+- Live candidate forecasts require source freshness checks and further prospective validation.
+
+Market Aftershock is an educational research prototype and is not a trading system or a source of investment recommendations.
+
+## Data Attribution
+
+- [FRED — Brent crude oil](https://fred.stlouisfed.org/series/DCOILBRENTEU)
+- [FRED — Broad U.S. Dollar Index](https://fred.stlouisfed.org/series/DTWEXBGS)
+- [FRED — S&P 500](https://fred.stlouisfed.org/series/SP500)
+- [ALFRED vintage data](https://alfred.stlouisfed.org/)
+- [GoldPrice.com historical prices](https://www.goldprice.com/gold-price-history)
+- [Gold comparison dataset — Forex Centuries](https://github.com/unbalancedparentheses/forex-centuries/blob/main/data/sources/lbma/lbma_gold_daily.csv)
+- [Geopolitical Risk Index](https://www.matteoiacoviello.com/gpr.htm)
+- [GDELT Project](https://www.gdeltproject.org/)
+
+Data ownership and redistribution terms remain with the respective sources.
+
+---
+
+**Market Aftershock** | Digital Egypt Pioneers Initiative (DEPI) — AI & Data Science
